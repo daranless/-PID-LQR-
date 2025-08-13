@@ -1,0 +1,296 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  basicTimeStep 4
+}
+Viewpoint {
+  orientation -0.255786239094612 0.09145866295710506 0.9623973778330512 2.158101552469465
+  position 2.1728559697989445 -3.6269586250363495 2.20660343492858
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 13 8
+}
+Robot {
+  translation 0 0 0.152
+  rotation -0.0020090292633285706 0.9999978555145017 0.0005027601982438985 0.00014443753612945875
+  children [
+    Solid {
+      translation 0 0 -1.5671723000904025e-05
+      children [
+        GPS {
+          name "BodyGps"
+        }
+        DEF Pole HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 1 0
+            anchor 0 0 0.05
+          }
+          device [
+            PositionSensor {
+              name "PendulumSensor"
+            }
+          ]
+          endPoint Solid {
+            translation 1.5961396633112739e-12 -4.8771799999999976e-11 0.14999999999999997
+            rotation 0 1 0 0
+            children [
+              Solid {
+                translation 0 0 0.15
+                children [
+                  DEF Boll Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 1 0 0
+                      }
+                    }
+                    geometry Sphere {
+                      radius 0.08
+                    }
+                  }
+                ]
+                name "Top"
+                boundingObject USE Boll
+                physics Physics {
+                  density -1
+                  mass 0.5
+                }
+              }
+              Solid {
+                children [
+                  DEF Pole Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 1 1 0
+                      }
+                    }
+                    geometry Box {
+                      size 0.01 0.01 0.3
+                    }
+                  }
+                ]
+                name "Pole"
+                boundingObject USE Pole
+                physics Physics {
+                  density -1
+                  mass 0.01
+                }
+              }
+            ]
+            name "Pole"
+            boundingObject USE Pole
+            physics Physics {
+              density -1
+              mass 0.01
+              centerOfMass [
+                0 0 0
+              ]
+            }
+          }
+        }
+        DEF A1 HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 -1 0
+            anchor 0.3 0.15 -0.05
+          }
+          device [
+            RotationalMotor {
+              name "A1Motor"
+              maxTorque 100
+            }
+            PositionSensor {
+              name "A1Sensor"
+            }
+          ]
+          endPoint Solid {
+            translation 0.3 0.15 -0.0499993
+            rotation 0.9999999999999999 1.5700898153433295e-16 0 1.5708
+            children [
+              Solid {
+                children [
+                  DEF A1 Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0.333333 0.333333 0.498039
+                      }
+                    }
+                    geometry Cylinder {
+                      height 0.1
+                      radius 0.1
+                    }
+                  }
+                ]
+                name "A1"
+              }
+            ]
+            name "A1"
+            boundingObject USE A1
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        DEF A4 HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 -1 0
+            anchor -0.3 0.15 -0.05
+          }
+          device [
+            RotationalMotor {
+              name "A4Motor"
+              maxTorque 100
+            }
+            PositionSensor {
+              name "A4Sensor"
+            }
+          ]
+          endPoint Solid {
+            translation -0.3 0.15 -0.0499993
+            rotation 0.9999999999999999 1.5700898153433295e-16 0 1.5708
+            children [
+              Solid {
+                children [
+                  DEF A4 Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0.333333 0.333333 0.498039
+                      }
+                    }
+                    geometry Cylinder {
+                      height 0.1
+                      radius 0.1
+                    }
+                  }
+                ]
+                name "A4"
+              }
+            ]
+            name "A4"
+            boundingObject USE A4
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        DEF A2 HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 -1 0
+            anchor 0.3 -0.15 -0.05
+          }
+          device [
+            RotationalMotor {
+              name "A2Motor"
+              maxTorque 100
+            }
+            PositionSensor {
+              name "A2Sensor"
+            }
+          ]
+          endPoint Solid {
+            translation 0.3 -0.15 -0.0499993
+            rotation 0.9999999999999999 7.85044907671666e-17 -7.85044907671666e-17 1.5708
+            children [
+              Solid {
+                children [
+                  DEF A2 Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0.333333 0.333333 0.498039
+                      }
+                    }
+                    geometry Cylinder {
+                      height 0.1
+                      radius 0.1
+                    }
+                  }
+                ]
+                name "A2"
+              }
+            ]
+            name "solid(1)"
+            boundingObject USE A2
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        DEF A3 HingeJoint {
+          jointParameters HingeJointParameters {
+            axis 0 -1 0
+            anchor -0.3 -0.15 -0.05
+          }
+          device [
+            RotationalMotor {
+              name "A3Motor"
+              maxTorque 100
+            }
+            PositionSensor {
+              name "A3Sensor"
+            }
+          ]
+          endPoint Solid {
+            translation -0.3 -0.15 -0.0499993
+            rotation 0.9999999999999999 7.85044907671666e-17 -7.85044907671666e-17 1.5708
+            children [
+              Solid {
+                children [
+                  DEF A3 Shape {
+                    appearance Appearance {
+                      material Material {
+                        diffuseColor 0.333333 0.333333 0.498039
+                      }
+                    }
+                    geometry Cylinder {
+                      height 0.1
+                      radius 0.1
+                    }
+                  }
+                ]
+                name "A3"
+              }
+            ]
+            name "A3"
+            boundingObject USE A3
+            physics Physics {
+              density -1
+              mass 0.05
+            }
+          }
+        }
+        DEF CarBODY Shape {
+          appearance Appearance {
+            material Material {
+              diffuseColor 0 0 1
+            }
+          }
+          geometry Box {
+            size 0.6 0.2 0.1
+          }
+        }
+      ]
+      name "CarBody"
+      boundingObject USE CarBODY
+      physics Physics {
+        density -1
+        mass 0.5
+      }
+    }
+  ]
+  name "Pendulum"
+  boundingObject USE CarBODY
+  physics Physics {
+    density -1
+    mass 1.21
+  }
+  controller "PIDController"
+}
